@@ -1,0 +1,15 @@
+# Core ML
+torch>=2.0.0
+numpy>=1.24
+
+# Symbolic math
+sympy>=1.12
+
+# Data generation (generate.py)
+pebble>=5.0
+psutil>=5.9
+
+# Training utilities
+tqdm>=4.65
+matplotlib>=3.7
+pandas>=2.0

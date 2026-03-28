@@ -1,0 +1,58 @@
+[
+  {
+    "complexity": 3,
+    "input_infix": "sin(x) + x",
+    "output_infix": "2*x - x**3/6",
+    "input_tokens": ["INT+", "1", "4", "2", "INT+", "9", "8", "INT+", "1", "1", "1"],
+    "output_tokens": ["add", "mul", "INT+", "2", "x", "mul", "div", "INT-", "1", "INT+", "6", "pow", "x", "INT+", "3"]
+  },
+  {
+    "complexity": 2,
+    "input_infix": "x**2",
+    "output_infix": "x**2",
+    "input_tokens": ["INT+", "0", "INT+", "0", "INT+", "1", "INT+", "4", "INT+", "9", "INT+", "1", "6"],
+    "output_tokens": ["pow", "x", "INT+", "2"]
+  },
+  {
+    "complexity": 4,
+    "input_infix": "exp(x) * cos(x)",
+    "output_infix": "1 + x - x**3/3 - x**4/6",
+    "input_tokens": ["INT+", "1", "0", "0", "INT+", "1", "9", "5", "INT+", "2", "4", "0", "INT+", "1", "8", "2"],
+    "output_tokens": ["add", "add", "add", "INT+", "1", "x", "mul", "INT-", "1", "div", "pow", "x", "INT+", "3", "INT+", "3", "mul", "INT-", "1", "div", "pow", "x", "INT+", "4", "INT+", "6"]
+  },
+  {
+    "complexity": 3,
+    "input_infix": "cos(x)",
+    "output_infix": "1 - x**2/2 + x**4/24",
+    "input_tokens": ["INT+", "1", "0", "0", "INT+", "9", "9", "INT+", "9", "6", "INT+", "8", "7"],
+    "output_tokens": ["add", "sub", "INT+", "1", "div", "pow", "x", "INT+", "2", "INT+", "2", "div", "pow", "x", "INT+", "4", "INT+", "2", "4"]
+  },
+  {
+    "complexity": 5,
+    "input_infix": "log(1 + x**2)",
+    "output_infix": "x**2 - x**4/2",
+    "input_tokens": ["INT+", "0", "INT+", "0", "INT+", "2", "INT+", "1", "8", "INT+", "6", "7"],
+    "output_tokens": ["sub", "pow", "x", "INT+", "2", "div", "pow", "x", "INT+", "4", "INT+", "2"]
+  },
+  {
+    "complexity": 4,
+    "input_infix": "sin(x) * exp(x)",
+    "output_infix": "x + x**2 + x**3/3 - x**4/6",
+    "input_tokens": ["INT+", "2", "INT+", "7", "8", "INT+", "2", "1", "5", "INT+", "1", "4", "2"],
+    "output_tokens": ["add", "add", "add", "x", "pow", "x", "INT+", "2", "div", "pow", "x", "INT+", "3", "INT+", "3", "mul", "INT-", "1", "div", "pow", "x", "INT+", "4", "INT+", "6"]
+  },
+  {
+    "complexity": 2,
+    "input_infix": "x + 1",
+    "output_infix": "1 + x",
+    "input_tokens": ["INT+", "9", "8", "INT+", "1", "0", "0", "INT+", "1", "0", "0", "INT+", "1", "0", "0"],
+    "output_tokens": ["add", "INT+", "1", "x"]
+  },
+  {
+    "complexity": 6,
+    "input_infix": "tan(x) / (1 + x)",
+    "output_infix": "x - x**2 + 4*x**3/3 - 4*x**4/3",
+    "input_tokens": ["INT+", "0", "INT+", "9", "9", "INT+", "1", "4", "0", "INT+", "4", "5"],
+    "output_tokens": ["add", "sub", "add", "x", "mul", "INT-", "1", "pow", "x", "INT+", "2", "div", "mul", "INT+", "4", "pow", "x", "INT+", "3", "INT+", "3", "div", "mul", "INT-", "4", "pow", "x", "INT+", "4", "INT+", "3"]
+  }
+]
