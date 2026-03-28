@@ -19,6 +19,7 @@ A random mathematical expression is built by recursively combining base function
 using a Probabilistic Context-Free Grammar (PCFG):
 
 **Leaf nodes (terminals):**
+
 - Variable: `x`
 - Integer constants: randomly sampled from `[-5, 5]`
 
@@ -44,6 +45,7 @@ taylor = sp.series(f, x, 0, n=5).removeO()
 ### Step 3 — Normalization & Validity Filtering
 
 The resulting polynomial is filtered for validity:
+
 - **Integrable:** `∫₀¹ f(x) dx` must be finite and non-zero
 - **Non-trivial:** Output must contain at least one non-zero coefficient
 - **Bounded:** All Taylor coefficients must fall within `[-1000, 1000]`
@@ -67,11 +69,11 @@ counts      = np.random.poisson(lam=true_probs * N_EVENTS)  # N_EVENTS ~ 1000
 Both the histogram input and Taylor expansion output are converted to
 **prefix-notation token sequences**:
 
-| Expression      | Prefix Token Sequence                  |
-|-----------------|----------------------------------------|
-| `x + 1`         | `add x INT+ 1`                         |
-| `sin(x) * x²`   | `mul sin x pow x INT+ 2`               |
-| `3x³ - x/2`     | `sub mul INT+ 3 pow x INT+ 3 div x INT+ 2` |
+| Expression    | Prefix Token Sequence                      |
+| ------------- | ------------------------------------------ |
+| `x + 1`       | `add x INT+ 1`                             |
+| `sin(x) * x²` | `mul sin x pow x INT+ 2`                   |
+| `3x³ - x/2`   | `sub mul INT+ 3 pow x INT+ 3 div x INT+ 2` |
 
 The histogram bin counts are discretized and appended as integer tokens:
 `INT+ 142 INT+ 98 INT+ 211 ...` (one per bin).
@@ -80,22 +82,22 @@ The histogram bin counts are discretized and appended as integer tokens:
 
 ## Dataset Statistics
 
-| Split       | Samples       | % of Total |
-|-------------|---------------|------------|
-| Train       | ~960,000      | 80%        |
-| Validation  | ~120,000      | 10%        |
-| Test        | ~120,000      | 10%        |
+| Split      | Samples  | % of Total |
+| ---------- | -------- | ---------- |
+| Train      | ~960,000 | 80%        |
+| Validation | ~120,000 | 10%        |
+| Test       | ~120,000 | 10%        |
 
-| Attribute                   | Value               |
-|-----------------------------|---------------------|
-| Total pairs generated        | ~1,470,000          |
-| After validity filtering     | ~1,200,000 (81.6%)  |
-| AST complexity range         | 2 – 17 nodes        |
-| Mean AST complexity          | ~4.8 nodes          |
-| Input token length (mean)    | ~35 tokens          |
-| Output token length (mean)   | ~12 tokens          |
-| Vocabulary size              | 32 tokens           |
-| Generation time              | ~12 hours (1 CPU)   |
+| Attribute                  | Value              |
+| -------------------------- | ------------------ |
+| Total pairs generated      | ~1,470,000         |
+| After validity filtering   | ~1,200,000 (81.6%) |
+| AST complexity range       | 2 – 17 nodes       |
+| Mean AST complexity        | ~4.8 nodes         |
+| Input token length (mean)  | ~35 tokens         |
+| Output token length (mean) | ~12 tokens         |
+| Vocabulary size            | 32 tokens          |
+| Generation time            | ~12 hours (1 CPU)  |
 
 ---
 

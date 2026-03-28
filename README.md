@@ -35,29 +35,37 @@ FASEROH is a sequence-to-sequence (Seq2Seq) Deep Learning pipeline that learns t
 taylor-expansion-predictor/
 ├── data/
 │   ├── data_generation.md        # Dataset generation methodology
+│   ├── generate.py               # Data generation script
 │   └── sample_data.json          # Small sample for quick testing
 │
 ├── notebooks/
 │   ├── lstm-training.ipynb       # Notebook 1: LSTM Baseline
-│   ├── transformer-training.ipynb # Notebook 2: Transformer training
-│   └── taylor-evaluation.ipynb   # Notebook 3: Multi-Beam + SymPy eval
+│   ├── taylor-evaluation.ipynb   # Notebook 3: Multi-Beam + SymPy eval
+│   └── transformer-training(1).ipynb # Notebook 2: Transformer training
+│
+├── report/
+│   └── README.md                 # Project report details
 │
 ├── results/
+│   ├── comparison.md             # Full metrics table
 │   ├── plots/                    # High-resolution evaluation graphs
-│   ├── predictions/              # Sample model predictions
-│   └── comparison.md             # Full metrics table
+│   │   └── README.md
+│   └── predictions/              # Sample model predictions
+│       └── sample_predictions.md
 │
 ├── src/
-│   ├── models/
-│   │   ├── transformer.py        # TransformerSeq2Seq architecture
-│   │   └── lstm.py               # LSTMSeq2Seq baseline
+│   ├── __init__.py
 │   ├── dataset.py                # Tokenizer, curriculum sampler
-│   ├── train.py                  # AMP + gradient accumulation loop
 │   ├── evaluate.py               # SymPy math equivalence + error taxonomy
 │   ├── tokenizer.py              # Prefix token vocabulary
-│   └── utils.py                  # Helpers, checkpointing, plotting
+│   ├── train.py                  # AMP + gradient accumulation loop
+│   ├── utils.py                  # Helpers, checkpointing, plotting
+│   └── models/
+│       ├── __init__.py
+│       ├── base.py               # Base model class
+│       ├── lstm.py               # LSTMSeq2Seq baseline
+│       └── transformer.py        # TransformerSeq2Seq architecture
 │
-├── checkpoints/                  # Saved model weights (git-ignored)
 ├── requirements.txt
 └── README.md
 ```
