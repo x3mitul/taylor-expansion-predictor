@@ -18,12 +18,12 @@ FASEROH is a sequence-to-sequence (Seq2Seq) Deep Learning pipeline that learns t
 
 ## Key Results
 
-| Model | Exact-Match | Math Equiv. |
-|---|---|---|
-| LSTM Baseline (Greedy) | 85.6% | **88.1%** |
-| Transformer (Greedy) | 82.4% | **85.8%** |
-| Transformer (Beam k=5) | 78.5% | **85.3%** |
-| Transformer (Beam k=10) | 75.1% | **82.2%** |
+| Model                   | Exact-Match | Math Equiv. |
+| ----------------------- | ----------- | ----------- |
+| LSTM Baseline (Greedy)  | 85.6%       | **88.1%**   |
+| Transformer (Greedy)    | 82.4%       | **85.8%**   |
+| Transformer (Beam k=5)  | 78.5%       | **85.3%**   |
+| Transformer (Beam k=10) | 75.1%       | **82.2%**   |
 
 > 100% of Transformer failures were minor coefficient errors - zero structural syntax failures observed.
 
@@ -69,12 +69,13 @@ taylor-expansion-predictor/
 1.2 million synthetically generated (histogram, Taylor expansion) pairs via recursive SymPy AST pipeline.
 
 **Generation steps:**
-1. Randomly compose base physics functions using {+, *, /, sin, cos, exp, ...}
+
+1. Randomly compose base physics functions using {+, \*, /, sin, cos, exp, ...}
 2. Compute 4th-order Taylor expansion around x=0
 3. Integrate over [0,1], normalize to valid probability density
 4. Simulate Poisson-distributed bin counts as histogram input
 
-> Full dataset (~230MB) hosted on Google Drive: [INSERT LINK HERE]
+> Full dataset (~230MB) hosted on Google Drive: [\https://drive.google.com/file/d/1fkfF2xIwGr9TGChIfJpV5JXXzXiD2_lv/view?usp=sharing)\]]
 
 Place the downloaded file at data/data_splits.pkl.
 
@@ -106,10 +107,10 @@ python src/evaluate.py --model_path checkpoints/best_transformer.pt --beam_size 
 
 ## References
 
-1. Guillaume Lample and Francois Charton. *Deep Learning for Symbolic Mathematics*, ICLR 2020.
-2. Ashish Vaswani et al. *Attention Is All You Need*, NeurIPS 2017.
-3. Aaron Meurer et al. *SymPy: symbolic computing in Python*, PeerJ CS, 2017.
-4. Felix Stahlberg. *Neural Machine Translation: A Review*, JAIR, 2020.
+1. Guillaume Lample and Francois Charton. _Deep Learning for Symbolic Mathematics_, ICLR 2020.
+2. Ashish Vaswani et al. _Attention Is All You Need_, NeurIPS 2017.
+3. Aaron Meurer et al. _SymPy: symbolic computing in Python_, PeerJ CS, 2017.
+4. Felix Stahlberg. _Neural Machine Translation: A Review_, JAIR, 2020.
 
 ---
 
