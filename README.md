@@ -75,7 +75,7 @@ taylor-expansion-predictor/
 3. Integrate over [0,1], normalize to valid probability density
 4. Simulate Poisson-distributed bin counts as histogram input
 
-> Full dataset (~230MB) hosted on Google Drive: [\https://drive.google.com/file/d/1fkfF2xIwGr9TGChIfJpV5JXXzXiD2_lv/view?usp=sharing)\]]
+> Full dataset (~230MB) hosted on Google Drive: [\https://drive.google.com/file/d/1fkfF2xIwGr9TGChIfJpV5JXXzXiD2_lv/view?usp=sharing]
 
 Place the downloaded file at data/data_splits.pkl.
 
