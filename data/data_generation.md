@@ -6,7 +6,7 @@ The FASEROH training dataset consists of **1.2 million** (histogram, Taylor expa
 generated entirely from scratch using a custom recursive SymPy AST pipeline.
 
 > ⚠️ The full dataset (~230MB) is hosted externally due to GitHub file size limits.
-> **Download:** [Google Drive — INSERT LINK HERE]  
+> **Download:** [Google Drive](https://drive.google.com/file/d/1fkfF2xIwGr9TGChIfJpV5JXXzXiD2_lv/view?usp=sharing)  
 > Place the file at `data/data_splits.pkl` before running any training scripts.
 
 ---
