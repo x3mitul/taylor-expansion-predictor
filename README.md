@@ -5,8 +5,6 @@
 ![SymPy](https://img.shields.io/badge/SymPy-1.12+-green.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-> GSoC 2026 — ML4SCI Proposal Test Task Implementation
-> **Author:** Mitul Gupta | **Mentors:** Abdulhakim Alnuqaydan, Harrison Prosper
 
 ---
 
