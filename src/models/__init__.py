@@ -1,5 +1,5 @@
 """
-FASEROH Model Registry
+Model Registry
 """
 from .transformer import TransformerSeq2Seq
 from .lstm import LSTMSeq2Seq

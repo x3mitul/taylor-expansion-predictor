@@ -79,7 +79,7 @@ def plot_performance_bar(results_dict, save_path='results/plots/performance.png'
 
     ax.set_xticks(x); ax.set_xticklabels(labels, fontsize=9)
     ax.set_ylabel('Accuracy (%)'); ax.set_ylim(0, 105)
-    ax.set_title('Final Performance Comparison: FASEROH Framework', fontsize=13)
+    ax.set_title('Final Performance Comparison: Model Configurations', fontsize=13)
     ax.legend(); ax.grid(True, alpha=0.3, axis='y')
     plt.tight_layout()
     os.makedirs(os.path.dirname(save_path), exist_ok=True)

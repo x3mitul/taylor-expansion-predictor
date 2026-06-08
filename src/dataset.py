@@ -1,5 +1,5 @@
 """
-Dataset, tokenization, and curriculum sampling utilities for FASEROH.
+Dataset, tokenization, and curriculum sampling utilities.
 """
 import random
 import pickle

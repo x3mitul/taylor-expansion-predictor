@@ -1,4 +1,4 @@
-# FASEROH: Full Evaluation Results
+# Taylor Expansion Predictor: Full Evaluation Results
 
 Evaluation performed on a held-out test set of **1,000 samples** from the 1.2M dataset,
 using the exact same train/val/test splits across both models (no data leakage).

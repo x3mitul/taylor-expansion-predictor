@@ -1,5 +1,5 @@
 """
-Training script for FASEROH Seq2Seq models.
+Training script for Seq2Seq models.
 
 Usage:
     python src/train.py --model transformer --epochs 25 --use_amp
@@ -84,7 +84,7 @@ def validate(model, loader, criterion, device, use_amp=True):
 # ─── Main ─────────────────────────────────────────────────────────────────────
 
 def main():
-    parser = argparse.ArgumentParser(description='Train FASEROH Seq2Seq model')
+    parser = argparse.ArgumentParser(description='Train Seq2Seq model')
     parser.add_argument('--model',        type=str,   default='transformer', choices=['transformer', 'lstm'])
     parser.add_argument('--epochs',       type=int,   default=25)
     parser.add_argument('--batch_size',   type=int,   default=128)

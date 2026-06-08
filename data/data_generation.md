@@ -2,7 +2,7 @@
 
 ## Overview
 
-The FASEROH training dataset consists of **1.2 million** (histogram, Taylor expansion) pairs,
+The training dataset consists of **1.2 million** (histogram, Taylor expansion) pairs,
 generated entirely from scratch using a custom recursive SymPy AST pipeline.
 
 > ⚠️ The full dataset (~230MB) is hosted externally due to GitHub file size limits.

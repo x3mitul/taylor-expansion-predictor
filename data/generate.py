@@ -391,36 +391,96 @@ def generate_dataset_parallel(num_target, n_workers=N_WORKERS, batch_size=5_000,
 
 # ── Main ──────────────────────────────────────────────────────
 if __name__ == '__main__':
-    print(f'Using {N_WORKERS} workers, timeout={TASK_TIMEOUT}s per task')
-    print(f'Checkpoint every {CHECKPOINT_EVERY:,} samples, memory limit={MEMORY_LIMIT_PCT}%')
-    print(f'Current memory usage: {check_memory():.1f}%\n')
+    import argparse
+    import sys
 
-    CHECKPOINT_PATH = 'taylor_checkpoint.pkl'
-    dataset = generate_dataset_parallel(NUM_EXPRESSIONS, checkpoint_path=CHECKPOINT_PATH)
+    parser = argparse.ArgumentParser(description='Taylor Expansion Dataset Generation and Splitting Pipeline')
+    parser.add_argument('--n_samples', type=int, default=NUM_EXPRESSIONS, help='Number of samples to generate')
+    parser.add_argument('--output', type=str, default=None, help='Output pickle file path')
+    parser.add_argument('--split_only', action='store_true', help='Only split an existing dataset pickle file')
+    parser.add_argument('--input', type=str, default='taylor_dataset.pkl', help='Input dataset pickle path for splitting')
+    parser.add_argument('--n_workers', type=int, default=N_WORKERS, help='Number of worker processes for parallel generation')
+    parser.add_argument('--checkpoint_every', type=int, default=CHECKPOINT_EVERY, help='Save progress every N samples')
+    args = parser.parse_args()
 
-    DATASET_PATH = 'taylor_dataset.pkl'
-    with open(DATASET_PATH, 'wb') as f:
-        pickle.dump(dataset, f)
-    print(f'Saved → {DATASET_PATH}  ({os.path.getsize(DATASET_PATH)/1e6:.1f} MB)')
+    if args.split_only:
+        input_path = args.input
+        output_path = args.output if args.output else 'data/data_splits.pkl'
 
-    # Clean up checkpoint file after successful completion
-    if os.path.exists(CHECKPOINT_PATH) and len(dataset) >= NUM_EXPRESSIONS:
-        os.remove(CHECKPOINT_PATH)
-        print(f'Removed checkpoint file (generation complete)')
+        print(f'[Splits] Loading dataset from {input_path} ...')
+        if not os.path.exists(input_path):
+            print(f'Error: Input file {input_path} not found. Generate the dataset first.')
+            sys.exit(1)
 
-    complexities = [d['complexity'] for d in dataset]
-    in_lens      = [len(d['input_tokens'])  for d in dataset]
-    out_lens     = [len(d['output_tokens']) for d in dataset]
+        with open(input_path, 'rb') as f:
+            full_dataset = pickle.load(f)
 
-    print(f'\nDataset statistics ({len(dataset):,} pairs):')
-    print(f'  Complexity  mean={np.mean(complexities):.1f}  '
-          f'min={min(complexities)}  max={max(complexities)}')
-    print(f'  Input  len  mean={np.mean(in_lens):.1f}  '
-          f'min={min(in_lens)}  max={max(in_lens)}')
-    print(f'  Output len  mean={np.mean(out_lens):.1f}  '
-          f'min={min(out_lens)}  max={max(out_lens)}')
+        print(f'[Splits] Loaded {len(full_dataset):,} samples. Shuffling and splitting (80/10/10)...')
+        
+        rng = random.Random(SEED)
+        rng.shuffle(full_dataset)
 
-    print('\nSample pairs:')
-    for d in dataset[:5]:
-        print(f'  [{d["complexity"]:2d} nodes]  {d["input_infix"]}')
-        print(f'            →  {d["output_infix"]}')
+        n = len(full_dataset)
+        train_end = int(0.8 * n)
+        val_end = int(0.9 * n)
+
+        train_data = full_dataset[:train_end]
+        val_data = full_dataset[train_end:val_end]
+        test_data = full_dataset[val_end:]
+
+        # Sort training data by complexity for curriculum learning
+        train_data = sorted(train_data, key=lambda d: d['complexity'])
+
+        try:
+            sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+            from tokenizer import token2idx, idx2token
+        except ImportError:
+            token2idx, idx2token = {}, {}
+
+        splits = {
+            'train_data': train_data,
+            'val_data': val_data,
+            'test_data': test_data,
+            'token2idx': token2idx,
+            'idx2token': idx2token,
+        }
+
+        os.makedirs(os.path.dirname(output_path), exist_ok=True)
+        with open(output_path, 'wb') as f:
+            pickle.dump(splits, f)
+
+        print(f'[Splits] Created train ({len(train_data):,}), val ({len(val_data):,}), and test ({len(test_data):,}) splits.')
+        print(f'[Splits] Saved splits to → {output_path}')
+    else:
+        output_path = args.output if args.output else 'taylor_dataset.pkl'
+        print(f'Using {args.n_workers} workers, timeout={TASK_TIMEOUT}s per task')
+        print(f'Checkpoint every {args.checkpoint_every:,} samples, memory limit={MEMORY_LIMIT_PCT}%')
+        print(f'Current memory usage: {check_memory():.1f}%\n')
+
+        CHECKPOINT_PATH = 'taylor_checkpoint.pkl'
+        dataset = generate_dataset_parallel(args.n_samples, n_workers=args.n_workers, checkpoint_path=CHECKPOINT_PATH)
+
+        with open(output_path, 'wb') as f:
+            pickle.dump(dataset, f)
+        print(f'Saved → {output_path}  ({os.path.getsize(output_path)/1e6:.1f} MB)')
+
+        if os.path.exists(CHECKPOINT_PATH) and len(dataset) >= args.n_samples:
+            os.remove(CHECKPOINT_PATH)
+            print(f'Removed checkpoint file (generation complete)')
+
+        complexities = [d['complexity'] for d in dataset]
+        in_lens      = [len(d['input_tokens'])  for d in dataset]
+        out_lens     = [len(d['output_tokens']) for d in dataset]
+
+        print(f'\nDataset statistics ({len(dataset):,} pairs):')
+        print(f'  Complexity  mean={np.mean(complexities):.1f}  '
+              f'min={min(complexities)}  max={max(complexities)}')
+        print(f'  Input  len  mean={np.mean(in_lens):.1f}  '
+              f'min={min(in_lens)}  max={max(in_lens)}')
+        print(f'  Output len  mean={np.mean(out_lens):.1f}  '
+              f'min={min(out_lens)}  max={max(out_lens)}')
+
+        print('\nSample pairs:')
+        for d in dataset[:5]:
+            print(f'  [{d["complexity"]:2d} nodes]  {d["input_infix"]}')
+            print(f'            →  {d["output_infix"]}')

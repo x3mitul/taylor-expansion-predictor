@@ -1,5 +1,5 @@
 """
-Abstract base class for all FASEROH Seq2Seq models.
+Abstract base class for Seq2Seq models.
 Enforces a consistent interface across LSTM and Transformer variants.
 """
 from abc import ABC, abstractmethod
@@ -10,7 +10,7 @@ import torch.nn as nn
 class BaseSeq2Seq(ABC, nn.Module):
     """
     Abstract Seq2Seq model interface.
-    All FASEROH models must implement: encode, forward, predict.
+    All models must implement: encode, forward, predict.
     """
 
     @abstractmethod
